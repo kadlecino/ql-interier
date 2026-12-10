@@ -49,6 +49,17 @@
 <style>
   picture.frame__img > img { display: block; width: 100%; height: 100%; object-fit: cover; }
   #showroom .visit { margin-bottom: var(--s-6); }
+  /* a phone: every service carries its own photograph beside its words; the one changing photograph is for the wider screens */
+  .row-thumb { display: none; }
+  @media (max-width: 639px) {
+    #sluzby [data-peek] > .frame { display: none; }
+    #sluzby [data-peek-to] { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--s-4); align-items: center; padding-block: var(--s-3); }
+    #sluzby [data-peek-to] p { font-size: var(--t-small, .875rem); line-height: 1.4; margin: 0; }
+    #sluzby [data-peek] { gap: 0; }
+    #sluzby .row-thumb { display: block; grid-row: 1 / span 2; width: 72px; height: 72px; object-fit: cover; border-radius: var(--r-sm, 8px); }
+    #sluzby [data-peek-to] > :not(img) { grid-column: 2; }
+    #sluzby [data-peek-to].is-on { border-bottom-color: var(--line, rgba(29,29,27,.16)); }
+  }
   /* the statement sits in the middle of its screen, not at its top over an empty ground */
   #firma > .wrap { justify-content: center; }
   /* without its script the steps read as a plain list: no held frame, short photographs */
@@ -148,16 +159,16 @@
   </section>
 
   <!-- services as a peek-list: every row has its own photograph of the client's work -->
-  <section class="section" id="sluzby" style="--hm: 2" aria-labelledby="sluzby-h">
+  <section class="section" id="sluzby" aria-labelledby="sluzby-h">
     <div class="wrap">
       <div class="section-head"><h2 id="sluzby-h">Výroba na míru z jedné dílny</h2><p>Z masivu, dýhy, laku, laminátu i skla. Nejčastěji dub, jasan, ořech a třešeň.</p></div>
       <div class="grid grid--top fill" data-peek>
         <ul class="rows span-5">
-          <li data-peek-to="schodiste" tabindex="0"><span class="rows__name">Schodiště a zábradlí</span><p>Točitá, lomená, přímá, vřetenová i mlynářská.</p></li>
-          <li data-peek-to="dvere" tabindex="0"><span class="rows__name">Dveře a zárubně</span><p>Dýhované, lakované, bezfalcové, posuvné i skleněné.</p></li>
-          <li data-peek-to="kuchyne" tabindex="0"><span class="rows__name">Kuchyně</span><p>Do rovných stěn i do podkroví, s kováním Blum a Hettich.</p></li>
-          <li data-peek-to="skrine" tabindex="0"><span class="rows__name">Vestavěné skříně a nábytek</span><p>Šatny, knihovny, obývací stěny a koupelnový nábytek.</p></li>
-          <li data-peek-to="steny" tabindex="0"><span class="rows__name">Dělící stěny</span><p>Skleněné a dřevěné stěny s otočnými i posuvnými dveřmi.</p></li>
+          <li data-peek-to="schodiste" tabindex="0"><img class="row-thumb" src="img/schodiste2-720.webp" width="160" height="160" alt="Dubové lomené schodiště" loading="lazy" data-source="client"><span class="rows__name">Schodiště a zábradlí</span><p>Točitá, lomená, přímá, vřetenová i mlynářská.</p></li>
+          <li data-peek-to="dvere" tabindex="0"><img class="row-thumb" src="img/dvere-720.webp" width="160" height="160" alt="Dýhované dveře se zárubní" loading="lazy" data-source="client"><span class="rows__name">Dveře a zárubně</span><p>Dýhované, lakované, bezfalcové, posuvné i skleněné.</p></li>
+          <li data-peek-to="kuchyne" tabindex="0"><img class="row-thumb" src="img/kuchyne-720.webp" width="160" height="160" alt="Kuchyně s ostrůvkem v podkroví" loading="lazy" data-source="client"><span class="rows__name">Kuchyně</span><p>Do rovných stěn i do podkroví, s kováním Blum a Hettich.</p></li>
+          <li data-peek-to="skrine" tabindex="0"><img class="row-thumb" src="img/skrine-720.webp" width="160" height="160" alt="Vestavěná skříň v dýze" loading="lazy" data-source="client"><span class="rows__name">Vestavěné skříně a nábytek</span><p>Šatny, knihovny, obývací stěny a koupelnový nábytek.</p></li>
+          <li data-peek-to="steny" tabindex="0"><img class="row-thumb" src="img/steny-758.webp" width="160" height="160" alt="Skleněná dělící stěna s ořechovými dveřmi" loading="lazy" data-source="client"><span class="rows__name">Dělící stěny</span><p>Skleněné a dřevěné stěny s otočnými i posuvnými dveřmi.</p></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <picture class="frame__img" data-peek-for="schodiste"><source media="(max-width: 639px)" srcset="img/schodiste2-m-812.webp" width="812" height="1728"><img src="img/schodiste2-1256.webp" srcset="img/schodiste2-720.webp 720w, img/schodiste2-1256.webp 1256w" sizes="(min-width: 1024px) 628px, 100vw" width="1256" height="1121" alt="Dubové lomené schodiště se sloupkovým zábradlím, pohled shora" data-source="client" data-subject="oak staircase seen from above"></picture>
